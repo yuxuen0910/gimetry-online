@@ -17,12 +17,9 @@ Root `vercel.json` serves the static site from `site/` and rewrites `/_next/imag
 
 Push to `main` to deploy on Vercel. Framework preset: **Other** (no build step).
 
-### Contact form (`/api/contact`)
+### Contact form
 
-The contact page posts to `/api/contact`. Configure one delivery method in Vercel env:
-
-1. **Web3Forms (recommended, free)** — create an access key at [web3forms.com](https://web3forms.com) for `yuxuen1993@gmail.com`, then set `WEB3FORMS_ACCESS_KEY`
-2. **Resend** — set `RESEND_API_KEY` (optional `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`)
+The contact page submits directly to [Web3Forms](https://web3forms.com) from the browser (Access Key is public by design). Optional server fallback remains at `/api/contact` if `RESEND_API_KEY` or `WEB3FORMS_ACCESS_KEY` is set in Vercel.
 
 ## Layout
 
