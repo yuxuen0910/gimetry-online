@@ -43,6 +43,12 @@ createServer(async (req, res) => {
     if (src) { res.writeHead(302, { location: src, 'cache-control': 'public, max-age=86400' }); res.end(); return; }
   }
 
+  // Contact form API (same handler as Vercel /api/contact)
+  if (pathname === '/api/contact') {
+    const { default: contact } = await import('./api/contact.mjs');
+    return contact(req, res);
+  }
+
   // prevent path traversal
   const safe = normalize(pathname).replace(/^([.][.][/\\])+/, '').replace(/^[/\\]+/, '');
   const base = join(ROOT, safe);
